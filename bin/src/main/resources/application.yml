@@ -1,0 +1,66 @@
+# QueryLens — Application Configuration
+# Built by Ganga Lova Raju Yerikireddy
+
+spring:
+  application:
+    name: querylens-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/querylens
+    username: postgres
+    password: root
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      pool-name: QueryLensPool
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate          # use Flyway / the init.sql for schema
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: QueryLens
+    description: PostgreSQL Query Intelligence Platform
+    developer: Ganga Lova Raju Yerikireddy
+    github: https://github.com/gangalovaraju
+    version: 1.0.0
+
+# OpenAPI / Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+
+# Logging
+logging:
+  level:
+    root: WARN
+    com.querylens: INFO
+    org.hibernate.SQL: WARN
